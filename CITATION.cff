@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it as below."
+title: "Grundrisse: Marxian political economy in Lean 4"
+authors:
+  - family-names: Li
+    given-names: Xiaoyu
+    affiliation: UNSW Sydney
+version: 0.1.0
+license: Apache-2.0
+repository-code: "https://github.com/xiaoyulics/marxian-economics-lean"
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalized mathematics
+  - Marxian economics
+  - Perron-Frobenius
+preferred-citation:
+  type: generic
+  title: "Marxian Political Economy in Lean 4: Labour, Value and Profit from Scratch"
+  authors:
+    - family-names: Li
+      given-names: Xiaoyu
+      affiliation: UNSW Sydney
+  year: 2026
+  publisher:
+    name: alphaXiv
+  doi: "10.83249/fs20-sb32"
+  url: "https://www.alphaxiv.org/abs/2612.marxian-economics-lean-formalization"

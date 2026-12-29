@@ -1,0 +1,22 @@
+% Colours of the README graphics: the paper's palette (light) and a matching dark palette.
+\usepackage{xcolor}
+\ifdefined\darkmode
+  \definecolor{bg}{HTML}{161B22}      % card background (GitHub dark, raised)
+  \definecolor{frame}{HTML}{30363D}
+  \definecolor{ink}{HTML}{E6EDF3}
+  \definecolor{muted}{HTML}{9198A1}
+  \definecolor{accent}{HTML}{E5534B}
+  \definecolor{accentdark}{HTML}{F47067}
+  \definecolor{chip}{HTML}{21262D}
+  \definecolor{rulegray}{HTML}{3D444D}
+  \definecolor{white}{HTML}{161B22}   % so that fill=white and accent!x mix towards the card colour
+\else
+  \definecolor{bg}{HTML}{FBF8F3}      % warm paper
+  \definecolor{frame}{HTML}{E6DFD3}
+  \definecolor{ink}{HTML}{1F2A37}
+  \definecolor{muted}{HTML}{6B7280}
+  \definecolor{accent}{HTML}{9B1D20}
+  \definecolor{accentdark}{HTML}{6E1316}
+  \definecolor{chip}{HTML}{F1EBE2}
+  \definecolor{rulegray}{HTML}{D6D3CE}
+\fi

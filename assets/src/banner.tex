@@ -1,0 +1,50 @@
+\documentclass[tikz,border=0pt]{standalone}
+\input{preamble}
+\input{goodwin_orbits}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \path[use as bounding box] (0,0) rectangle (18.6,6.4);
+  \fill[bg, rounded corners=9pt] (0,0) rectangle (18.6,6.4);
+  \draw[frame, line width=0.7pt, rounded corners=9pt] (0.02,0.02) rectangle (18.58,6.38);
+  % ---------------------------------------------------------------- left: title block
+  \fill[accent] (0.95,5.62) rectangle (2.15,5.69);
+  \node[anchor=north west, inner sep=0, text=accent, font=\sffamily\bfseries\fontsize{7.6}{9}\selectfont]
+    at (0.95,5.36) {\textls[160]{FORMALIZED MATHEMATICS\quad\textperiodcentered\quad LEAN 4 \& MATHLIB\quad\textperiodcentered\quad POLITICAL ECONOMY}};
+  \node[anchor=north west, inner sep=0, text=ink, align=left, font=\sffamily\bfseries\fontsize{24.5}{27}\selectfont]
+    at (0.9,4.86) {Marxian Political Economy\\{\color{accent}in Lean\,4}};
+  \node[anchor=north west, inner sep=0, text=muted, text width=9.9cm, align=left,
+        font=\itshape\fontsize{12.5}{15.5}\selectfont]
+    at (0.95,2.92) {Labour, value and profit, from first definitions\\to machine-checked theorems.};
+  % stats
+  \foreach \x/\num/\lab [count=\i] in {0.95/16/modules, 3.05/{6,800}/lines of Lean, 5.75/457/theorems, 8.05/0/sorry}{
+    \node[anchor=base west, inner sep=0, text=ink, font=\fontsize{21}{22}\selectfont] at (\x,1.12) {\num};
+    \node[anchor=base west, inner sep=0, text=muted, font=\sffamily\fontsize{6.6}{8}\selectfont] at (\x,0.66)
+      {\textls[140]{\MakeUppercase{\lab}}};
+  }
+  \foreach \x in {2.7,5.4,7.7} \draw[rulegray, line width=0.5pt] (\x,0.62) -- (\x,1.62);
+  % ---------------------------------------------------------------- right: Goodwin's cycle
+  \begin{scope}[shift={(13.15,1.3)}]
+    \foreach \o in {\orbitG,\orbitF,\orbitE,\orbitD,\orbitC,\orbitB,\orbitA}
+      \fill[accent, fill opacity=0.055] \o;
+    \draw[accent!32!bg, line width=0.55pt] \orbitA;
+    \draw[accent!42!bg, line width=0.55pt] \orbitB;
+    \draw[accent!52!bg, line width=0.6pt] \orbitC;
+    \draw[accent!62!bg, line width=0.6pt] \orbitD;
+    \draw[accent!72!bg, line width=0.65pt] \orbitE;
+    \draw[accent!84!bg, line width=0.7pt] \orbitF;
+    \draw[accent, line width=0.85pt, postaction={decorate}, decoration={markings,
+      mark=at position 0.10 with {\arrow{Stealth[length=5pt,reversed]}},
+      mark=at position 0.60 with {\arrow{Stealth[length=5pt,reversed]}}}] \orbitG;
+    \fill[bg] (\restx,\resty) circle (2.4pt);
+    \fill[accent] (\restx,\resty) circle (1.35pt);
+    \node[anchor=west, text=muted, font=\fontsize{8}{9}\selectfont, inner sep=2pt] at (\restx+0.05,\resty-0.02) {$(u^{*}\!,v^{*})$};
+    % axes
+    \draw[muted!70, line width=0.5pt, -{Stealth[length=3.5pt]}] (-0.3,-0.3) -- (5.05,-0.3);
+    \draw[muted!70, line width=0.5pt, -{Stealth[length=3.5pt]}] (-0.3,-0.3) -- (-0.3,4.2);
+    \node[anchor=north east, text=muted, font=\sffamily\fontsize{7}{8}\selectfont, inner sep=1pt] at (5.05,-0.4) {wage share $u$};
+    \node[anchor=south, rotate=90, text=muted, font=\sffamily\fontsize{7}{8}\selectfont, inner sep=1pt] at (-0.38,1.95) {employment rate $v$};
+  \end{scope}
+  \node[anchor=north east, text=muted, font=\itshape\fontsize{8}{9.5}\selectfont, inner sep=0] at (18.05,0.62)
+    {Goodwin's growth cycle: every orbit is periodic, proved in Lean};
+\end{tikzpicture}
+\end{document}

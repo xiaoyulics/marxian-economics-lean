@@ -1,0 +1,56 @@
+% The paper's Figure 1, with colours mixed towards the card colour so that it also works in dark mode.
+\begin{tikzpicture}[
+  font=\small,
+  mod/.style={draw=ink!55!bg, rounded corners=2pt, text=ink, align=center, inner sep=2.5pt,
+              minimum height=2.6em, text width=8.2em, fill=bg},
+  ex/.style={mod, fill=accent!13!bg, draw=accent!80!bg, thick},
+  ml/.style={mod, dashed},
+  dep/.style={-{Stealth[length=3.5pt]}, ink!55!bg, semithick},
+  grp/.style={rounded corners=5pt, inner xsep=7pt, inner ysep=6pt},
+  lbl/.style={font=\small\sffamily, anchor=south west, inner sep=1.5pt, text=ink},
+]
+% ---- economics
+\node[ml, text width=12em] (basic) at (3.9,0)
+  {\textbf{Basic}\\[-1pt]{\footnotesize productive $A$, $(I-A)^{-1}\ge 0$,\\ labour values, FMT}};
+\node[mod] (gcet) at (0,-1.7) {\textbf{GCET}\\[-1pt]{\footnotesize every commodity\\ is exploited}};
+\node[mod] (eq) at (3.9,-1.7) {\textbf{Equilibrium}\\[-1pt]{\footnotesize bracket, Okishio,\\ value--price bracket}};
+\node[ml] (pr) at (11.7,-1.7) {\textbf{ProfitRate}\\[-1pt]{\footnotesize $r=e/(1+q)$, falling rate}};
+\node[mod] (hs) at (0,-3.4) {\textbf{HawkinsSimon}\\[-1pt]{\footnotesize leading minors}};
+\node[mod] (cx) at (3.9,-3.4) {\textbf{Counterexamples}\\[-1pt]{\footnotesize Steedman, non-basic}};
+\node[mod] (tr) at (7.8,-3.4) {\textbf{Transformation}\\[-1pt]{\footnotesize invariances, Bortkiewicz}};
+\node[mod] (irr) at (11.7,-3.4) {\textbf{Irreducible}\\[-1pt]{\footnotesize bridge to Mathlib}};
+\node[mod] (sr) at (7.8,-5.1) {\textbf{Sraffa}\\[-1pt]{\footnotesize standard commodity,\\ wage--profit line}};
+\node[mod] (ok) at (15.6,-5.1) {\textbf{OkishioBasic}\\[-1pt]{\footnotesize basic commodities,\\ Okishio vs.\ falling rate}};
+\node[ex] (pf) at (11.7,-5.1) {\textbf{PerronFrobenius}\\[-1pt]{\footnotesize Perron root $=$\\ productivity bound}};
+\node[ex] (srx) at (7.8,-6.8) {\textbf{SraffaExistence}\\[-1pt]{\footnotesize the standard\\ system exists}};
+\node[ex] (exi) at (11.7,-6.8) {\textbf{Existence}\\[-1pt]{\footnotesize equilibria, balanced\\ growth, classical FMT}};
+% stand-alone dynamics
+\node[ml] (rep) at (11.7,0) {\textbf{Reproduction}\\[-1pt]{\footnotesize Marx's schemes,\\ balanced growth}};
+\node[ml] (gw) at (15.6,0) {\textbf{Goodwin}\\[-1pt]{\footnotesize first integral,\\ no convergence}};
+\node[ex] (gwx) at (15.6,-1.7) {\textbf{GoodwinExistence}\\[-1pt]{\footnotesize global solutions,\\ periodic orbits}};
+\draw[dep] (basic) -- (gcet);
+\draw[dep] (basic) -- (eq);
+\draw[dep] (gcet) -- (hs);
+\draw[dep] (eq) -- (cx);
+\draw[dep] (eq) -- (tr);
+\draw[dep] (eq) -- (irr);
+\draw[dep] (tr) -- (sr);
+\draw[dep] (pr) -- (sr);
+\draw[dep] (pr) -- (ok);
+\draw[dep] (irr) -- (ok);
+\draw[dep] (irr) -- (pf);
+\draw[dep] (pf) -- (exi);
+\draw[dep] (tr) -- (exi);
+\draw[dep] (sr) -- (srx);
+\draw[dep] (exi) -- (srx);
+\draw[dep] (gw) -- (gwx);
+% legend
+\node[ex, text width=5.6em, minimum height=1.6em] (lgex) at (0.4,-6.8) {\footnotesize existence};
+\node[ml, text width=5.6em, minimum height=1.6em] (lgml) at (3.0,-6.8) {\footnotesize Mathlib only};
+\begin{scope}[on background layer]
+\node[grp, fill=accent!4!bg, draw=accent!25!bg,
+      fit=(basic)(gcet)(eq)(pr)(hs)(cx)(tr)(irr)(sr)(ok)(pf)(srx)(exi)(rep)(gw)(gwx)] (econ) {};
+\end{scope}
+\node[lbl] at (econ.north west) {\textbf{Grundrisse}: political economy
+  \quad\textit{(Mathlib: matrices, determinants, calculus, topology, ODEs)}};
+\end{tikzpicture}
